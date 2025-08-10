@@ -1,10 +1,26 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./App.{js,ts,tsx}', './components/**/*.{js,ts,tsx}'],
+  content: ['./src/**/*.{js,ts,tsx}'],
 
   presets: [require('nativewind/preset')],
   theme: {
-    extend: {},
+    colors: {
+      'bg-primary': 'rgb(var(--color-bg-primary) / <alpha-value>)',
+    },
+    extend: {
+      fontFamily: {
+        sans: ['Poppins_400Regular', 'sans-serif'],
+        poppins: ['Poppins_400Regular'],
+      },
+    },
   },
-  plugins: [],
+  plugins: [
+    ({ addBase }) =>
+      addBase({
+        ':root': {
+          '--color-bg-primary': '26 26 26',
+          '--color-rgb': 'rgb(255 0 0)',
+        },
+      }),
+  ],
 };
